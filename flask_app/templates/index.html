@@ -1,7 +1,12 @@
 <!DOCTYPE html>
-<html>
+
+<html lang="en">
 
 <head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>
 Vehicle Number Plate Detection
@@ -9,25 +14,129 @@ Vehicle Number Plate Detection
 
 <style>
 
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI, sans-serif;
+}
+
 body{
-    font-family: Arial;
-    text-align:center;
-    margin-top:50px;
+
+background:linear-gradient(
+135deg,
+#0f172a,
+#1e293b
+);
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
 }
 
 .container{
-    width:600px;
-    margin:auto;
+
+background:white;
+
+width:650px;
+
+padding:40px;
+
+border-radius:20px;
+
+box-shadow:
+0px 10px 40px rgba(0,0,0,0.3);
+
+text-align:center;
+}
+
+h1{
+
+color:#0f172a;
+
+margin-bottom:10px;
+}
+
+.subtitle{
+
+color:gray;
+
+margin-bottom:25px;
+}
+
+.upload-box{
+
+border:2px dashed #2563eb;
+
+padding:30px;
+
+border-radius:15px;
+
+margin-bottom:20px;
+}
+
+input[type=file]{
+
+padding:10px;
 }
 
 button{
-    padding:10px;
+
+background:#2563eb;
+
+color:white;
+
+border:none;
+
+padding:12px 25px;
+
+border-radius:10px;
+
+cursor:pointer;
+
+font-size:16px;
+}
+
+button:hover{
+
+background:#1d4ed8;
 }
 
 .result{
-    margin-top:20px;
-    font-size:24px;
-    color:green;
+
+margin-top:25px;
+
+padding:20px;
+
+background:#ecfdf5;
+
+border-left:6px solid #10b981;
+
+border-radius:10px;
+}
+
+.plate{
+
+font-size:28px;
+
+font-weight:bold;
+
+color:#065f46;
+
+margin-top:10px;
+}
+
+.footer{
+
+margin-top:25px;
+
+font-size:14px;
+
+color:gray;
 }
 
 </style>
@@ -39,8 +148,12 @@ button{
 <div class="container">
 
 <h1>
-Vehicle Number Plate Detection
+🚗 Vehicle Number Plate Detection
 </h1>
+
+<p class="subtitle">
+YOLOv8 + EasyOCR + Flask
+</p>
 
 <form
 action="/predict"
@@ -48,13 +161,16 @@ method="POST"
 enctype="multipart/form-data"
 >
 
+<div class="upload-box">
+
 <input
 type="file"
 name="image"
 required
+
 >
 
-<br><br>
+</div>
 
 <button type="submit">
 Detect Number Plate
@@ -66,15 +182,25 @@ Detect Number Plate
 
 <div class="result">
 
-Detected Plate:
+<h3>
+Detection Successful
+</h3>
 
-<br><br>
+<div class="plate">
 
-<b>{{ plate }}</b>
+{{ plate }}
+
+</div>
 
 </div>
 
 {% endif %}
+
+<div class="footer">
+
+Capstone Project 2026
+
+</div>
 
 </div>
 

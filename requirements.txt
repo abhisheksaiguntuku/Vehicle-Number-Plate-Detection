@@ -1,0 +1,8 @@
+ultralytics
+easyocr
+opencv-python
+flask
+numpy
+pandas
+torch
+torchvision
