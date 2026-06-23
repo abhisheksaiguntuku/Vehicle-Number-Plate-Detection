@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>
+Vehicle Number Plate Detection
+</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    text-align:center;
+    margin-top:50px;
+}
+
+.container{
+    width:600px;
+    margin:auto;
+}
+
+button{
+    padding:10px;
+}
+
+.result{
+    margin-top:20px;
+    font-size:24px;
+    color:green;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>
+Vehicle Number Plate Detection
+</h1>
+
+<form
+action="/predict"
+method="POST"
+enctype="multipart/form-data"
+>
+
+<input
+type="file"
+name="image"
+required
+>
+
+<br><br>
+
+<button type="submit">
+Detect Number Plate
+</button>
+
+</form>
+
+{% if plate %}
+
+<div class="result">
+
+Detected Plate:
+
+<br><br>
+
+<b>{{ plate }}</b>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>
